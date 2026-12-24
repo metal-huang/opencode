@@ -3,9 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prior art: how agent harnesses detect tool-call loops · 各家 Agent 循环检测实现对比</title>
+<title>Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops</title>
+<meta name="description" content="Source-level comparison of tool-call loop detection across 14 AI agent harnesses (opencode, kimi-code, deepseek-harness, gemini-cli, OpenClaw, Cline, Roo Code, crewAI, AutoGPT, takt, Claude Code, Codex, pi, AgentSight) plus call-by-call PR replays.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="opencode-doom-loop-detector">
+<meta property="og:title" content="Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops">
+<meta property="og:description" content="HEAD-pinned source-level review of 14 AI agent harnesses, stranded opencode PR replays, and the Signals A–D design behind opencode-doom-loop-detector v0.3.6.">
+<meta property="og:url" content="https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html">
+<meta property="og:image" content="https://metal-huang.github.io/opencode/doom-loop-report/og-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="OpenCode doom-loop detection: 14-harness prior-art comparison and Signals A-D">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops">
+<meta name="twitter:description" content="Source-level review of 14 agent harnesses and call-by-call PR replays behind opencode-doom-loop-detector v0.3.6.">
+<meta name="twitter:image" content="https://metal-huang.github.io/opencode/doom-loop-report/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops",
+  "description": "Source-level comparison of tool-call loop detection across 14 AI agent harnesses, call-by-call replays of earlier opencode PRs on a 199-call real incident, and design rationale for PR #61328 and opencode-doom-loop-detector v0.3.6.",
+  "inLanguage": "en",
+  "url": "https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html",
+  "mainEntityOfPage": "https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html",
+  "image": "https://metal-huang.github.io/opencode/doom-loop-report/og-card.png",
+  "datePublished": "2026-10-12",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "metal-huang",
+    "url": "https://github.com/metal-huang"
+  },
+  "keywords": [
+    "agent harness loop detection",
+    "opencode doom_loop",
+    "opencode-doom-loop-detector",
+    "gemini-cli LoopDetectionService",
+    "OpenClaw tool-loop",
+    "Cline LoopDetectionTracker"
+  ],
+  "relatedLink": [
+    "https://metal-huang.github.io/opencode/doom-loop-report/",
+    "https://github.com/metal-huang/opencode-doom-loop-detector",
+    "https://www.npmjs.com/package/opencode-doom-loop-detector",
+    "https://github.com/anomalyco/opencode/pull/61328",
+    "https://github.com/anomalyco/opencode/issues/59339",
+    "https://github.com/anomalyco/opencode/issues/61578"
+  ]
+}
+</script>
 <style>
-  body{width:min(100%,clamp(1160px,70vw,1760px));margin:24px auto;padding:0 24px;box-sizing:border-box;font:14.5px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a}
+  body{width:min(100%,clamp(1160px,70vw,1760px));margin:24px auto;padding:0 24px;box-sizing:border-box;font:14.5px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1a1a;background:#fff}
+  .topnav,.footnav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#555;padding:10px 0;border-bottom:1px solid #e5e5e5;margin-bottom:18px}
+  .footnav{border-bottom:none;border-top:1px solid #e5e5e5;margin-top:36px;padding-top:16px}
+  .topnav a,.footnav a{color:#0969da;text-decoration:none}
+  .topnav a:hover,.footnav a:hover{text-decoration:underline}
   h1{font-size:24px;line-height:1.3} h2{font-size:19px;margin-top:32px} h3{font-size:16px}
   .note{color:#555;font-size:14px}
   table{border-collapse:collapse;width:100%;font-size:12.5px;display:block;overflow-x:auto}
@@ -23,6 +78,15 @@
 </head>
 <body>
 <button class="lang-toggle" onclick="document.body.dataset.lang=document.body.dataset.lang==='zh'?'en':'zh'">EN / 中文</button>
+<nav class="topnav" aria-label="Related links">
+  <a href="./">&larr; Incident &amp; Detection Report</a>
+  <a href="https://github.com/metal-huang/opencode-doom-loop-detector" target="_blank" rel="noopener">GitHub (opencode-doom-loop-detector)</a>
+  <a href="https://www.npmjs.com/package/opencode-doom-loop-detector" target="_blank" rel="noopener">npm package</a>
+  <a href="https://github.com/anomalyco/opencode/pull/61328" target="_blank" rel="noopener">PR #61328</a>
+  <a href="https://github.com/anomalyco/opencode/issues/59339" target="_blank" rel="noopener">Issue #59339</a>
+  <a href="https://github.com/anomalyco/opencode/issues/61578" target="_blank" rel="noopener">Issue #61578</a>
+  <a href="llms.txt">llms.txt</a>
+</nav>
 
 <h1><span class="en">Prior art: how agent harnesses detect tool-call loops</span><span class="zh">先行实现：各家 Agent 如何检测工具调用循环</span></h1>
 <p class="note"><span class="en">A source-level review of 14 agent harnesses, HEAD-pinned (October 2026). Self-contained: we read every mechanism below in the project's own repository at the recorded commit.</span><span class="zh">对 14 个 Agent 工具的源码级调研，HEAD 核实（2026 年 10 月）。本文自包含：以下每条机制均在对应项目的仓库中按所记录的 commit 实读确认。</span></p>
@@ -61,7 +125,7 @@
 <tr><td>AutoGPT (platform)</td><td>(tool, json.dumps(args, sort_keys=True))</td><td>❌ (only the failure outcome)</td><td>adjacent only, success resets</td><td>3 failures, 5 empty calls</td><td>block and return STOP as the tool result. Empty-call breaker aborts the stream</td><td>❌</td><td>✅ empty-call breaker</td></tr>
 <tr><td>takt</td><td>(tool, outcome, inputHash, resultHash) 4-tuple, domain-separated sha256</td><td>✅ resultHash is part of the tuple</td><td>adjacent only (single lastKey)</td><td>12 exact repeats, 2 unknown tools, 4 bad args, 3 edit conflicts, 10 errors</td><td>abort the SSE stream → corrective prompt (once per fingerprint) → fresh session retry → fail</td><td>per-attempt lifecycle</td><td>stream abort</td></tr>
 <tr><td>AgentSight (alibaba/anolisa)</td><td>out-of-process observability, no inline gate</td><td>n/a</td><td>process level</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
-<tr><td><b>Our design (PR #61328 / v0.3.5)</b></td><td>A: tool + canonical input, B: ≥3-line output novelty, C: tool + canonical input + failure-equivalence hash, D: 0–2 line short-output cycles</td><td>✅ A counts only on byte-identical output; B/D hash outputs</td><td>per signature, no time window, interleaving never resets</td><td>A: warn 3 / ask after 6, B: 3/5/8(A≥3)/12, C: warn 4 / ask after 6, D: warn-only at 3 periods</td><td>synthetic <code>&lt;system-update&gt;</code> reminders + permission ask; circuit denial stops the run</td><td>✅ real user msg on delivery resets A/C/D, B streak &amp; circuit (keeps B seen-line hashes)</td><td>✅ circuit ask after B=12</td></tr>
+<tr><td><b>Our design (PR #61328 / v0.3.6)</b></td><td>A: tool + canonical input, B: ≥3-line output novelty, C: tool + canonical input + failure-equivalence hash (incl. repeated argument-validation rejections in v0.3.6), D: 0–2 line short-output cycles</td><td>✅ A counts only on byte-identical output; B/D hash outputs</td><td>per signature, no time window, interleaving never resets</td><td>A: warn 3 / ask after 6, B: 3/5/8(A≥3)/12, C: warn 4 / ask after 6, D: warn-only at 3 periods</td><td>synthetic <code>&lt;system-update&gt;</code> reminders + permission ask; circuit denial stops the run</td><td>✅ real user msg on delivery resets A/C/D, B streak &amp; circuit (keeps B seen-line hashes)</td><td>✅ circuit ask after B=12</td></tr>
 </table>
 <h2><span class="en">4. The stranded PRs, replayed on the incident</span><span class="zh">4. 搁浅 PR 在本事故序列上的回放</span></h2>
 <p><span class="en">We replayed the earlier opencode PR attempts on the same 200-call incident. This shows where each one fires, and why each fails:</span><span class="zh">我们把 opencode 此前的几个 PR 方案在同一份 200 次调用序列上做了回放，看各自在哪里触发、为何失败：</span></p>
@@ -123,5 +187,15 @@
 <h2><span class="en">10. Method</span><span class="zh">10. 调研方法</span></h2>
 <p><span class="en">We read every mechanism in the project's own repository at a recorded HEAD commit in October 2026. The commits: opencode v1.18.30, gemini-cli 56da16d, OpenClaw dd0ecdd4, Cline 95e54e4, Roo Code b867ec9, crewAI 42ae4bf, AutoGPT 0edeafc, takt 11c18844. The incident analysis comes from an anonymized real session export (models shown as Model A / Model B). We did not rely on second-hand descriptions. Where a project has no detector, we say so directly.</span><span class="zh">以上每条机制均在对应项目仓库中按所记录的 HEAD commit 实读（2026 年 10 月：opencode v1.18.30；gemini-cli 56da16d；OpenClaw dd0ecdd4；Cline 95e54e4；Roo Code b867ec9；crewAI 42ae4bf；AutoGPT 0edeafc；takt 11c18844）。事故分析来自一份脱敏的真实会话导出（模型以 Model A / Model B 表示）。所有机制均以源码为准，不以转述为据；没有检测器的项目，文中直接写明。</span></p>
 
+<footer class="footnav" aria-label="References">
+  <span>References:</span>
+  <a href="./">Incident &amp; Detection Report</a>
+  <a href="https://github.com/metal-huang/opencode-doom-loop-detector" target="_blank" rel="noopener">GitHub Repository</a>
+  <a href="https://www.npmjs.com/package/opencode-doom-loop-detector" target="_blank" rel="noopener">npm (opencode-doom-loop-detector)</a>
+  <a href="https://github.com/anomalyco/opencode/pull/61328" target="_blank" rel="noopener">Upstream PR #61328</a>
+  <a href="https://github.com/anomalyco/opencode/issues/59339" target="_blank" rel="noopener">Issue #59339</a>
+  <a href="https://github.com/anomalyco/opencode/issues/61578" target="_blank" rel="noopener">Issue #61578</a>
+  <a href="llms.txt">llms.txt</a>
+</footer>
 </body>
 </html>

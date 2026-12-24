@@ -1,0 +1,25 @@
+# opencode-doom-loop-detector
+
+> Doom-loop detection plugin and incident research for opencode v2. Catches consecutive repeats, periodic tool-call rotations, multi-line zero-gain loops, and repeated equivalent failures, pausing via opencode's native `doom_loop` permission prompt.
+
+## Reports
+
+- [Tool-call loop incident & detection report](https://metal-huang.github.io/opencode/doom-loop-report/): Call-by-call analysis of a 199-call real session loop, four detection signals (A/B/C/D), 49 external community loop reports, and replay results aligned with standalone v0.3.6 and PR #61328.
+- [Prior-art review of 14 agent harnesses](https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html): HEAD-pinned source-level comparison across opencode v1, kimi-code, deepseek-harness, gemini-cli, OpenClaw, Cline, Roo Code, crewAI, AutoGPT, takt, Claude Code, Codex, pi, and AgentSight, plus stranded opencode PR replays.
+
+## Package & Documentation
+
+- [GitHub repository](https://github.com/metal-huang/opencode-doom-loop-detector): Source code, tests, and release history.
+- [npm package](https://www.npmjs.com/package/opencode-doom-loop-detector): Install via `opencode plugin add opencode-doom-loop-detector@latest`.
+- [Design specification](https://github.com/metal-huang/opencode-doom-loop-detector/blob/main/docs/design.md): Detection semantics, thresholds, permissions, restart fold, cost (~0.1 ms/call), and memory bounds.
+- [Upstream PR #61328](https://github.com/anomalyco/opencode/pull/61328): Built-in opencode v2 implementation sharing the same detector core.
+- [Upstream Issue #59339](https://github.com/anomalyco/opencode/issues/59339): Main tracking issue consolidating external v2 doom-loop reports.
+- [Upstream Issue #61578](https://github.com/anomalyco/opencode/issues/61578): Quantified v2.2.5 incident (923 repeated calls).
+
+## Quick Facts
+
+- **Same-message guard**: 3 identical calls inside one assistant message → permission ask.
+- **Signal A**: Per-signature (tool + canonical JSON input) byte-identical output streak → warn at 3, permission ask after 6.
+- **Signal B**: ≥3-line output novelty against a bounded 10k 16-char line-hash store → warn at 3/5, surgical ask at 8 (when A ≥ 3), circuit breaker at 12.
+- **Signal C**: Per-signature normalized failure-equivalence streak (including repeated identical argument-validation rejections in v0.3.6) → warn at 4, permission ask after 6.
+- **Signal D**: 0–2 line short-output periodic cycles (period 2–16, ≥3 periods, ≥2 distinct outputs) → soft synthetic warning only, never blocks.

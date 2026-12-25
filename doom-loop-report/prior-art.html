@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="opencode-doom-loop-detector">
 <meta property="og:title" content="Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops">
-<meta property="og:description" content="HEAD-pinned source-level review of 14 AI agent harnesses, stranded opencode PR replays, and the Signals A–D design behind opencode-doom-loop-detector v0.3.6.">
+<meta property="og:description" content="HEAD-pinned source-level review of 14 AI agent harnesses, stranded opencode PR replays, and the Signals A–D design behind opencode-doom-loop-detector v0.4.0.">
 <meta property="og:url" content="https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html">
 <meta property="og:image" content="https://metal-huang.github.io/opencode/doom-loop-report/og-card.png">
 <meta property="og:image:width" content="1280">
@@ -18,14 +18,14 @@
 <meta property="og:image:alt" content="OpenCode doom-loop detection: 14-harness prior-art comparison and Signals A-D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops">
-<meta name="twitter:description" content="Source-level review of 14 agent harnesses and call-by-call PR replays behind opencode-doom-loop-detector v0.3.6.">
+<meta name="twitter:description" content="Source-level review of 14 agent harnesses and call-by-call PR replays behind opencode-doom-loop-detector v0.4.0.">
 <meta name="twitter:image" content="https://metal-huang.github.io/opencode/doom-loop-report/og-card.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Prior Art: How 14 Agent Harnesses Detect Tool-Call Loops",
-  "description": "Source-level comparison of tool-call loop detection across 14 AI agent harnesses, call-by-call replays of earlier opencode PRs on a 199-call real incident, and design rationale for PR #61328 and opencode-doom-loop-detector v0.3.6.",
+  "description": "Source-level comparison of tool-call loop detection across 14 AI agent harnesses, call-by-call replays of earlier opencode PRs on a 199-call real incident, and design rationale for PR #61328 and opencode-doom-loop-detector v0.4.0.",
   "inLanguage": "en",
   "url": "https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html",
   "mainEntityOfPage": "https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html",
@@ -177,8 +177,8 @@
   <li><span class="en"><b>Per-signature counting, not consecutive matching.</b> Cline, Roo Code, crewAI, AutoGPT and the opencode v1 detector all compare only adjacent calls, so a rotation never trips them. Our signal A keeps one streak per signature, so interleaving never resets it.</span><span class="zh"><b>按签名计数，而非连续全等。</b>Cline、Roo Code、crewAI、AutoGPT 以及 opencode v1 的检测器都只比相邻调用，轮换永远凑不出连续全等。我们的信号 A 给每个签名独立计数，穿插调用不清零。</span></li>
   <li><span class="en"><b>Output identity as the gate.</b> OpenClaw and takt showed that output hashes belong in the predicate. Signal A counts a repeat only when the output is byte-identical. A read-edit-test cycle with real progress never builds a streak.</span><span class="zh"><b>输出全等作为累计门槛。</b>OpenClaw 与 takt 证明了输出哈希应进判定。信号 A 只在输出逐字节相同时才累计，因此 read-edit-test 这类有真实进展的循环不会累计 streak，天然避免误伤。</span></li>
   <li><span class="en"><b>Tiered thresholds with a circuit breaker</b> (from kimi-code's 3/5/8/12): warn early, ask surgically, hard-stop only when nobody responds.</span><span class="zh"><b>分级阈值加熔断</b>（来自 kimi-code 的 3/5/8/12）：早警告、手术式询问、无人应答才硬停。</span></li>
-  <li><span class="en"><b>Failure equivalence as its own signal.</b> OpenClaw's failure-identity hash inspired signal C: same tool + same normalized error, not reset by other tools' successes.</span><span class="zh"><b>失败等价作为独立信号。</b>信号 C 借鉴 OpenClaw 的失败等价哈希：同工具 + 同归一化错误，穿插其它工具成功不清零。</span></li>
-  <li><span class="en"><b>Per-turn counter reset, retained seen-line memory.</b> A real user message resets A/C/D, B's streak counter, and the circuit so a new user instruction starts clean, while deliberately keeping B's seen-line hash history (only compaction clears it). If the model keeps polling old output after a user interrupt—as in our 138-call continuation—it hits already-seen lines immediately. Synthetic detector reminders never trigger this reset.</span><span class="zh"><b>按用户轮次重置计数，保留已见行记忆。</b>真实用户消息清零 A/C/D、B 计数与熔断，让新一轮用户指令干净起步，但刻意保留 B 的已见行哈希历史（仅压缩时清空）。模型若像本次事故那样在用户打断后继续轮询旧输出，仍会立刻命中已见行并重新累计；检测器自身发出的 synthetic 提醒不会触发重置。</span></li>
+  <li><span class="en"><b>Failure equivalence as its own signal (3-segment sliding window).</b> OpenClaw's failure-identity hash inspired signal C: same tool + same normalized error (including repeated identical argument-validation rejections), not reset by other tools' successes. In standalone v0.4.0, Signal C accumulates across the current and previous two user-turn model-output segments so unmarked Auto-resume user prompts cannot launder repeated failures, clearing immediately on same-signature success or workspace file changes.</span><span class="zh"><b>失败等价作为独立信号（跨 3 段滑动窗口）。</b>信号 C 借鉴 OpenClaw 的失败等价哈希：同工具 + 同归一化错误（含重复的相同参数校验失败），穿插其它工具成功不清零；独立插件 v0.4.0 起在当前与前两段模型输出间累计，防止未标记的 Auto-resume 用户续跑消息洗掉连败，同签名成功或工作区文件变更立即清零。</span></li>
+  <li><span class="en"><b>Per-turn counter reset, retained seen-line memory &amp; Signal C window.</b> A real user message resets A/D, B's streak counter, and the circuit so a new user instruction starts clean, while deliberately keeping B's seen-line hash history (only compaction clears it) and sliding Signal C across 3 model-output segments (segment 0 precedes user 1; user 3 evicts it). If the model keeps polling old output after a user interrupt—as in our 138-call continuation—it hits already-seen lines immediately. Synthetic detector reminders never trigger this reset.</span><span class="zh"><b>按用户轮次重置计数，保留已见行记忆与 C 三段窗口。</b>真实用户消息清零 A/D、B 计数与熔断，让新一轮用户指令干净起步，但刻意保留 B 的已见行哈希历史（仅压缩时清空），并使信号 C 在 3 段模型输出窗口内向前滑动一格（段 0 在首条用户消息前，第 3 条用户消息逐出段 0）。模型若像本次事故那样在用户打断后继续轮询旧输出，仍会立刻命中已见行并重新累计；检测器自身发出的 synthetic 提醒不会触发重置。</span></li>
   <li><span class="en"><b>Rejected: remind-only enforcement</b> (deepseek-harness). In our incident the model acknowledged the loop in its own reasoning and kept going, so reminders alone are not enough.</span><span class="zh"><b>拒绝：只提醒不拦截</b>（deepseek-harness）。我们的事故中模型在推理里承认了循环却仍继续，说明只提醒不够。</span></li>
   <li><span class="en"><b>Rejected: LLM-judged loop detection</b> (gemini-cli's third layer). Cost, latency and nondeterminism. Our detector stays a zero-dependency pure module.</span><span class="zh"><b>拒绝：用 LLM 判定循环</b>（gemini-cli 第三层）。成本、延迟与不确定性都不可接受，我们的检测器保持零依赖纯模块。</span></li>
   <li><span class="en"><b>Rejected: kill on the first hit.</b> Enforcement goes through the existing permission ask, so intentional polling always has an escape hatch.</span><span class="zh"><b>拒绝：首次命中即掐死。</b>所有拦截都走现有权限询问，有意轮询总有逃生口。</span></li>

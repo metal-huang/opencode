@@ -4,7 +4,7 @@
 
 ## Reports
 
-- [Tool-call loop incident & detection report](https://metal-huang.github.io/opencode/doom-loop-report/): Call-by-call analysis of a 199-call real session loop, four detection signals (A/B/C/D), 49 external community loop reports, and replay results aligned with standalone v0.3.6 and PR #61328.
+- [Tool-call loop incident & detection report](https://metal-huang.github.io/opencode/doom-loop-report/): Call-by-call analysis of a 199-call real session loop, four detection signals (A/B/C/D), 49 external community loop reports, and replay results aligned with standalone v0.4.0 and PR #61328.
 - [Prior-art review of 14 agent harnesses](https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html): HEAD-pinned source-level comparison across opencode v1, kimi-code, deepseek-harness, gemini-cli, OpenClaw, Cline, Roo Code, crewAI, AutoGPT, takt, Claude Code, Codex, pi, and AgentSight, plus stranded opencode PR replays.
 
 ## Package & Documentation
@@ -21,5 +21,5 @@
 - **Same-message guard**: 3 identical calls inside one assistant message → permission ask.
 - **Signal A**: Per-signature (tool + canonical JSON input) byte-identical output streak → warn at 3, permission ask after 6.
 - **Signal B**: ≥3-line output novelty against a bounded 10k 16-char line-hash store → warn at 3/5, surgical ask at 8 (when A ≥ 3), circuit breaker at 12.
-- **Signal C**: Per-signature normalized failure-equivalence streak (including repeated identical argument-validation rejections in v0.3.6) → warn at 4, permission ask after 6.
+- **Signal C**: Per-signature normalized failure-equivalence streak accumulated across the current and previous two user-turn model-output segments (including repeated identical argument-validation rejections; clears on same-signature success or workspace file changes) → warn at 4, permission ask after 6.
 - **Signal D**: 0–2 line short-output periodic cycles (period 2–16, ≥3 periods, ≥2 distinct outputs) → soft synthetic warning only, never blocks.

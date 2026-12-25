@@ -4,7 +4,7 @@
 
 ## Reports
 
-- [Tool-call loop incident & detection report](https://metal-huang.github.io/opencode/doom-loop-report/): Call-by-call analysis of a 199-call real session loop, four detection signals (A/B/C/D), 49 external community loop reports, and replay results aligned with standalone v0.4.0 and PR #61328.
+- [Tool-call loop incident & detection report](https://metal-huang.github.io/opencode/doom-loop-report/): Call-by-call analysis of a 199-call real session loop, four detection signals (A/B/C/D), 49 external community loop reports, and live corpus replay results run on standalone v0.4.0 (all-success trigger points match PR #61328).
 - [Prior-art review of 14 agent harnesses](https://metal-huang.github.io/opencode/doom-loop-report/prior-art.html): HEAD-pinned source-level comparison across opencode v1, kimi-code, deepseek-harness, gemini-cli, OpenClaw, Cline, Roo Code, crewAI, AutoGPT, takt, Claude Code, Codex, pi, and AgentSight, plus stranded opencode PR replays.
 
 ## Package & Documentation
@@ -12,7 +12,7 @@
 - [GitHub repository](https://github.com/metal-huang/opencode-doom-loop-detector): Source code, tests, and release history.
 - [npm package](https://www.npmjs.com/package/opencode-doom-loop-detector): Install via `opencode plugin add opencode-doom-loop-detector@latest`.
 - [Design specification](https://github.com/metal-huang/opencode-doom-loop-detector/blob/main/docs/design.md): Detection semantics, thresholds, permissions, restart fold, cost (~0.1 ms/call), and memory bounds.
-- [Upstream PR #61328](https://github.com/anomalyco/opencode/pull/61328): Built-in opencode v2 implementation sharing the same detector core.
+- [Upstream PR #61328](https://github.com/anomalyco/opencode/pull/61328): Built-in opencode v2 implementation sharing the A/B/D and same-message guard core (standalone v0.3.6+/v0.4.0 additionally extends Signal C with repeated argument-validation counting and a 3-segment user-turn sliding window).
 - [Upstream Issue #59339](https://github.com/anomalyco/opencode/issues/59339): Main tracking issue consolidating external v2 doom-loop reports.
 - [Upstream Issue #61578](https://github.com/anomalyco/opencode/issues/61578): Quantified v2.2.5 incident (923 repeated calls).
 

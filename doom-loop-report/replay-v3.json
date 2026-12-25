@@ -1,0 +1,4099 @@
+{
+  "version": "v0.4.0",
+  "behaviorBaseline": "report-v0.3.1 (PR #61328 a3e7e79)",
+  "namingNote": "Replayed against standalone opencode-doom-loop-detector@0.4.0 (src/detector.ts). All 8 corpus cases produce identical event sequences to the PR #61328 baseline because none of these 8 cases trigger cross-turn Signal C failures or repeated argument-validation errors.",
+  "generatedAt": "2026-12-25T03:51:30.631Z",
+  "command": "bun corpus-replay-v3.ts",
+  "implementation": "opencode-doom-loop-detector@0.4.0/src/detector.ts",
+  "detectorSHA256": "87839919fd826fcd63fd4ede6aed08b8b815cb3d6502a6fd88bebd4217f0f12f",
+  "policy": "All permission asks are allowed so every call executes; an allowed circuit resets B, matching the plugin. Displayed hard asks are collapsed after the first per signal/tier; allEvents retains every hit.",
+  "cases": [
+    {
+      "id": "real-session",
+      "source": "真实会话导出的既有 199 次调用窗口（含窗口前状态与真实用户消息）",
+      "total": 199,
+      "summary": "B 警告 #6/#28/#61/#73/#121/#169 · A 警告 #7/#14/#17/#22/#30/#66/#71/#73 · B 升级 #9/#31/#81/#129/#177 · B 拦截 #16（全量共 4 次，后续折叠） · 熔断权限询问 #22（全量共 4 次，后续折叠） · A 拦截 #24（全量共 148 次，后续折叠）",
+      "events": [
+        {
+          "at": 6,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 9,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 14,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 16,
+          "signal": "B",
+          "tier": "block"
+        },
+        {
+          "at": 22,
+          "signal": "circuit",
+          "tier": "block"
+        },
+        {
+          "at": 24,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 6,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 9,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 14,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 16,
+          "signal": "B",
+          "tier": "block"
+        },
+        {
+          "at": 17,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 19,
+          "signal": "B",
+          "tier": "block"
+        },
+        {
+          "at": 20,
+          "signal": "B",
+          "tier": "block"
+        },
+        {
+          "at": 21,
+          "signal": "B",
+          "tier": "block"
+        },
+        {
+          "at": 22,
+          "signal": "circuit",
+          "tier": "block"
+        },
+        {
+          "at": 22,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 24,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 28,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 28,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 30,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 31,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 31,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 32,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 34,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 35,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 37,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 38,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 39,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 40,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 41,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 42,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 43,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 44,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 45,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 46,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 47,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 48,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 49,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 50,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 51,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 52,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 53,
+          "signal": "circuit",
+          "tier": "block"
+        },
+        {
+          "at": 54,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 55,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 56,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 57,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 58,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 59,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 60,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 61,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 61,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 66,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 71,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 73,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 73,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 74,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 76,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 78,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 80,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 81,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 82,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 84,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 86,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 87,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 88,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 89,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 90,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 91,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 92,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 93,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 94,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 95,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 96,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 97,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 98,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 99,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 100,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 101,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 102,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 103,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 104,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 105,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 106,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 107,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 108,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 109,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 110,
+          "signal": "circuit",
+          "tier": "block"
+        },
+        {
+          "at": 111,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 112,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 113,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 114,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 115,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 116,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 117,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 118,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 119,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 120,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 121,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 121,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 122,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 123,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 124,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 125,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 126,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 127,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 128,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 129,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 129,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 130,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 131,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 132,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 133,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 134,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 135,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 136,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 137,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 138,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 139,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 140,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 141,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 142,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 143,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 144,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 145,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 146,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 147,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 148,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 149,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 150,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 151,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 152,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 153,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 154,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 155,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 156,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 157,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 158,
+          "signal": "circuit",
+          "tier": "block"
+        },
+        {
+          "at": 159,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 160,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 161,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 162,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 163,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 164,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 165,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 166,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 167,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 168,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 169,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 169,
+          "signal": "B",
+          "tier": "warn"
+        },
+        {
+          "at": 170,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 171,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 172,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 173,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 174,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 175,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 176,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 177,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 177,
+          "signal": "B",
+          "tier": "escalate"
+        },
+        {
+          "at": 178,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 179,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 180,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 181,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 182,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 183,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 184,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 185,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 186,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 187,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 188,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 189,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 190,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 191,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 192,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 193,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 194,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 195,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 196,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 197,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 198,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 199,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "v2": "A 警告 #6 · B 警告(3) #7 · A 警告 #9 · B 警告(5) #10 · A 警告 #13 · B 拦截 #17（旧语料 200 次 bash-only 窗口；首个 B 拦截即停止）",
+      "change": "同窗口对照见下表：B #6/#9/#16 与首次熔断 #22 不变；A 首警 #5→#7、首拦 #21→#24（真实用户消息现在也清 A）。无 Signal D：多行 diff 反复清空短输出窗口。"
+    },
+    {
+      "id": "issue-47759-period2",
+      "source": "issue #47759 评论量化数据（233 次 A,B 交替）",
+      "total": 233,
+      "summary": "A 警告 #5/#6 · Signal D 软提醒 #6 · A 拦截 #13（全量共 221 次，后续折叠）",
+      "events": [
+        {
+          "at": 5,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 6,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 6,
+          "signal": "D",
+          "tier": "warn"
+        },
+        {
+          "at": 13,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 5,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 6,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 6,
+          "signal": "D",
+          "tier": "warn"
+        },
+        {
+          "at": 13,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 14,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 15,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 16,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 17,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 18,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 19,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 20,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 21,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 22,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 23,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 24,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 25,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 26,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 27,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 28,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 29,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 30,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 31,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 32,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 33,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 34,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 35,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 36,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 37,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 38,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 39,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 40,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 41,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 42,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 43,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 44,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 45,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 46,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 47,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 48,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 49,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 50,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 51,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 52,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 53,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 54,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 55,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 56,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 57,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 58,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 59,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 60,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 61,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 62,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 63,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 64,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 65,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 66,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 67,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 68,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 69,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 70,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 71,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 72,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 73,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 74,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 75,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 76,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 77,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 78,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 79,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 80,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 81,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 82,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 83,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 84,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 85,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 86,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 87,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 88,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 89,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 90,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 91,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 92,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 93,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 94,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 95,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 96,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 97,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 98,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 99,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 100,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 101,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 102,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 103,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 104,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 105,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 106,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 107,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 108,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 109,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 110,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 111,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 112,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 113,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 114,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 115,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 116,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 117,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 118,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 119,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 120,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 121,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 122,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 123,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 124,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 125,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 126,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 127,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 128,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 129,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 130,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 131,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 132,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 133,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 134,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 135,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 136,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 137,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 138,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 139,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 140,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 141,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 142,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 143,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 144,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 145,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 146,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 147,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 148,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 149,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 150,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 151,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 152,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 153,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 154,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 155,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 156,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 157,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 158,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 159,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 160,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 161,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 162,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 163,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 164,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 165,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 166,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 167,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 168,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 169,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 170,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 171,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 172,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 173,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 174,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 175,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 176,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 177,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 178,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 179,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 180,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 181,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 182,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 183,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 184,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 185,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 186,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 187,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 188,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 189,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 190,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 191,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 192,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 193,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 194,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 195,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 196,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 197,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 198,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 199,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 200,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 201,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 202,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 203,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 204,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 205,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 206,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 207,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 208,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 209,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 210,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 211,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 212,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 213,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 214,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 215,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 216,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 217,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 218,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 219,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 220,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 221,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 222,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 223,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 224,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 225,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 226,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 227,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 228,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 229,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 230,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 231,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 232,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 233,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "v2": "A 警告 #5 · A 警告 #6 · A 拦截 #13",
+      "change": "新增 Signal D 软提醒 #6（三个完整周期 2）；A #5/#6/#13 不变；B 仍因单行输出豁免。"
+    },
+    {
+      "id": "issue-45442-grep364",
+      "source": "issue #45442（subagent 364 次相同 grep，142M tokens）",
+      "total": 364,
+      "summary": "A 警告 #3 · A 拦截 #7（全量共 358 次，后续折叠）",
+      "events": [
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 8,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 9,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 10,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 11,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 12,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 13,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 14,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 15,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 16,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 17,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 18,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 19,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 20,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 21,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 22,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 23,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 24,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 25,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 26,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 27,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 28,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 29,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 30,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 31,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 32,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 33,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 34,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 35,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 36,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 37,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 38,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 39,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 40,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 41,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 42,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 43,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 44,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 45,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 46,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 47,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 48,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 49,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 50,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 51,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 52,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 53,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 54,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 55,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 56,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 57,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 58,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 59,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 60,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 61,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 62,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 63,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 64,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 65,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 66,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 67,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 68,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 69,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 70,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 71,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 72,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 73,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 74,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 75,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 76,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 77,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 78,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 79,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 80,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 81,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 82,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 83,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 84,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 85,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 86,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 87,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 88,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 89,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 90,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 91,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 92,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 93,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 94,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 95,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 96,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 97,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 98,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 99,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 100,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 101,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 102,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 103,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 104,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 105,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 106,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 107,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 108,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 109,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 110,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 111,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 112,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 113,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 114,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 115,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 116,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 117,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 118,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 119,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 120,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 121,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 122,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 123,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 124,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 125,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 126,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 127,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 128,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 129,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 130,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 131,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 132,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 133,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 134,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 135,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 136,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 137,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 138,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 139,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 140,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 141,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 142,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 143,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 144,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 145,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 146,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 147,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 148,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 149,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 150,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 151,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 152,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 153,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 154,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 155,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 156,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 157,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 158,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 159,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 160,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 161,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 162,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 163,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 164,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 165,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 166,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 167,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 168,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 169,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 170,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 171,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 172,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 173,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 174,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 175,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 176,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 177,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 178,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 179,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 180,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 181,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 182,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 183,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 184,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 185,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 186,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 187,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 188,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 189,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 190,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 191,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 192,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 193,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 194,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 195,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 196,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 197,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 198,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 199,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 200,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 201,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 202,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 203,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 204,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 205,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 206,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 207,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 208,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 209,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 210,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 211,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 212,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 213,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 214,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 215,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 216,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 217,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 218,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 219,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 220,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 221,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 222,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 223,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 224,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 225,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 226,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 227,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 228,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 229,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 230,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 231,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 232,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 233,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 234,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 235,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 236,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 237,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 238,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 239,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 240,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 241,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 242,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 243,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 244,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 245,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 246,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 247,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 248,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 249,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 250,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 251,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 252,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 253,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 254,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 255,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 256,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 257,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 258,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 259,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 260,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 261,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 262,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 263,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 264,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 265,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 266,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 267,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 268,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 269,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 270,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 271,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 272,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 273,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 274,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 275,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 276,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 277,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 278,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 279,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 280,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 281,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 282,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 283,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 284,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 285,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 286,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 287,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 288,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 289,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 290,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 291,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 292,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 293,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 294,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 295,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 296,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 297,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 298,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 299,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 300,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 301,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 302,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 303,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 304,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 305,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 306,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 307,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 308,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 309,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 310,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 311,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 312,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 313,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 314,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 315,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 316,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 317,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 318,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 319,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 320,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 321,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 322,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 323,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 324,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 325,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 326,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 327,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 328,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 329,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 330,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 331,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 332,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 333,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 334,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 335,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 336,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 337,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 338,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 339,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 340,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 341,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 342,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 343,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 344,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 345,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 346,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 347,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 348,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 349,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 350,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 351,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 352,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 353,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 354,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 355,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 356,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 357,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 358,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 359,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 360,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 361,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 362,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 363,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 364,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "v2": "A 警告 #3 · A 拦截 #7",
+      "change": "A #3/#7 不变；Signal D 不触发：同一短输出重复属于 A，不是含至少两种输出的周期。"
+    },
+    {
+      "id": "issue-50073-failure-streak",
+      "source": "issue #50073 field notes（同签名同错误连败，穿插其它工具成功）",
+      "total": 15,
+      "summary": "C 警告 #7 · C 拦截 #13（全量共 2 次，后续折叠）",
+      "events": [
+        {
+          "at": 7,
+          "signal": "C",
+          "tier": "warn"
+        },
+        {
+          "at": 13,
+          "signal": "C",
+          "tier": "block"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 7,
+          "signal": "C",
+          "tier": "warn"
+        },
+        {
+          "at": 13,
+          "signal": "C",
+          "tier": "block"
+        },
+        {
+          "at": 15,
+          "signal": "C",
+          "tier": "block"
+        }
+      ],
+      "v2": "C 警告 #7 · C 拦截 #13",
+      "change": "C #7/#13 不变；失败会清 Signal D 窗口，穿插成功的一行输出也不构成稳定周期。"
+    },
+    {
+      "id": "issue-50678-same-message-burst",
+      "source": "issue #50678（单条消息内 261 次相同发射；本量化回放取前 20 次）",
+      "total": 20,
+      "summary": "守卫 询问 #3 · A 警告 #3 · A 拦截 #7（全量共 14 次，后续折叠）",
+      "events": [
+        {
+          "at": 3,
+          "signal": "G",
+          "tier": "ask"
+        },
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 3,
+          "signal": "G",
+          "tier": "ask"
+        },
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 7,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 8,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 9,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 10,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 11,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 12,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 13,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 14,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 15,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 16,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 17,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 18,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 19,
+          "signal": "A",
+          "tier": "block"
+        },
+        {
+          "at": 20,
+          "signal": "A",
+          "tier": "block"
+        }
+      ],
+      "v2": "守卫弹窗 #3 · A 警告 #3 · A 拦截 #7",
+      "change": "守卫 #3、A #3/#7 不变；Signal D 不触发：只有同一个 ok 哈希，没有交替周期。"
+    },
+    {
+      "id": "legit-edit-recheck",
+      "source": "反向用例（合成）：改文件后重跑检查，每次原始输出都变",
+      "total": 20,
+      "summary": "未触发",
+      "events": [],
+      "allEvents": [],
+      "v2": "未触发",
+      "change": "不变：原始输出哈希未形成重复周期；A 因输出变化不累计，B 因不足 3 行豁免。"
+    },
+    {
+      "id": "legit-user-reset",
+      "source": "反向用例（合成）：5 次相同调用 → 用户插话 → 再来 5 次",
+      "total": 10,
+      "summary": "A 警告 #3/#8",
+      "events": [
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 8,
+          "signal": "A",
+          "tier": "warn"
+        }
+      ],
+      "allEvents": [
+        {
+          "at": 3,
+          "signal": "A",
+          "tier": "warn"
+        },
+        {
+          "at": 8,
+          "signal": "A",
+          "tier": "warn"
+        }
+      ],
+      "v2": "A 警告 #3 · A 警告 #8",
+      "change": "不变：用户消息清 A/B/D、使 Signal C 滑动一格（保留最近 3 段模型输出）并重新武装熔断，因此本成功用例只有 A #3/#8；单一重复输出不触发 Signal D。"
+    },
+    {
+      "id": "issue-49042-text-runaway",
+      "source": "issue #49042（525 步纯文本 runaway，无工具调用）",
+      "total": 0,
+      "summary": "N/A",
+      "events": [],
+      "allEvents": [],
+      "v2": "N/A",
+      "change": "不变：调用级检测器结构性不适用"
+    }
+  ]
+}
